@@ -1,0 +1,133 @@
+/* app/globals.css
+   PatchPass "Folio" design tokens (ivory paper, light only), fonts and base styles.
+   Loaded once by app/layout.tsx and used by every screen. */
+@import 'tailwindcss';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-serif: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-signal: var(--signal);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Five colors: ivory paper, sheet, charcoal ink (and its gray), ink blue, safety orange.
+   Blue is only for values read from the chain. Orange is only a fill, never text:
+   it means "a person needs to look at this". */
+:root {
+  color-scheme: light;
+  --background: #f2eee3;
+  --foreground: #1a1c1e;
+  --card: #fbf9f4;
+  --card-foreground: #1a1c1e;
+  --popover: #fbf9f4;
+  --popover-foreground: #1a1c1e;
+  --primary: #1f3a93;
+  --primary-foreground: #fbf9f4;
+  --secondary: #fbf9f4;
+  --secondary-foreground: #1a1c1e;
+  --muted: #fbf9f4;
+  --muted-foreground: #55585c;
+  --accent: #fbf9f4;
+  --accent-foreground: #1a1c1e;
+  --destructive: #1a1c1e;
+  --border: rgb(26 28 30 / 0.2);
+  --input: rgb(26 28 30 / 0.2);
+  --ring: #1f3a93;
+  --radius: 0.125rem;
+  --signal: #f25c05;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  :where(a, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* Small mono caption above a block: "TRANSACTION RECORD". Never wrap identifiers in it. */
+@utility label-caps {
+  @apply font-mono text-sm uppercase text-muted-foreground;
+  letter-spacing: 0.06em;
+}
+
+/* Provenance: a value read from Concordium. */
+@utility on-chain {
+  color: var(--primary);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* Provenance: a value that only exists in PatchPass's own records. */
+@utility local-record {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--muted-foreground);
+  text-underline-offset: 3px;
+}
+
+/* The only use of orange: a person needs to look at this. */
+@utility needs-person {
+  background-color: var(--signal);
+  color: var(--foreground);
+  padding-inline: 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Bookkeeping double rule: opens the masthead and closes a balance. */
+@utility rule-double-b {
+  border-bottom: 3px double var(--foreground);
+}
+
+@utility rule-double-t {
+  border-top: 3px double var(--foreground);
+}
+
+/* Failed check cell: an empty box struck through, so it never relies on color. */
+@utility cell-struck {
+  background-image: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    var(--foreground) calc(50% - 1px),
+    var(--foreground) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
